@@ -100,7 +100,7 @@ fun AddProductScreen(navController: NavController, viewModel: ProductViewModel) 
                     value = name,
                     onValueChange = { name = it },
                     label = { Text("Product Name") },
-                    leadingIcon = { Icon(painter = painterResource(R.drawable.productname), contentDescription = "Name") },
+                    leadingIcon = { Icon(painter = painterResource(R.drawable.name), contentDescription = "name") },
                     modifier = Modifier.fillMaxWidth()
                 )
 
@@ -111,7 +111,7 @@ fun AddProductScreen(navController: NavController, viewModel: ProductViewModel) 
                     value = price,
                     onValueChange = { price = it },
                     label = { Text("Product Price") },
-                    leadingIcon = { Icon(painter = painterResource(R.drawable.productprice), contentDescription = "Price") },
+                    leadingIcon = { Icon(painter = painterResource(R.drawable.price), contentDescription = "Price") },
                     modifier = Modifier.fillMaxWidth()
                 )
 
@@ -124,7 +124,7 @@ fun AddProductScreen(navController: NavController, viewModel: ProductViewModel) 
                     value = phone,
                     onValueChange = { phone = it },
                     label = { Text("Phone Number") },
-                    leadingIcon = { Icon(painter = painterResource(R.drawable.phonenumber), contentDescription = "Price") },
+                    leadingIcon = { Icon(painter = painterResource(R.drawable.phone), contentDescription = "phone") },
                     modifier = Modifier.fillMaxWidth()
                 )
 
@@ -197,11 +197,6 @@ fun BottomNavigationBar(navController: NavController) {
         )
 
 
-        NavigationBarItem(
-            selected = false,
-            onClick = { navController.navigate(ROUT_ADD_PRODUCT) },
-            icon = { Icon(painter = painterResource(R.drawable.profile), contentDescription = "") },
-            label = { Text("Profile") }
-        )
+
     }
 }

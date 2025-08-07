@@ -1,13 +1,18 @@
 package com.glory.swaggy.navigation
 
+import android.os.Build
+import androidx.annotation.RequiresApi
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
 import com.glory.swaggy.data.UserDatabase
 import com.glory.swaggy.repository.UserRepository
 import com.glory.swaggy.ui.screens.auth.LoginScreen
@@ -16,15 +21,22 @@ import com.glory.swaggy.ui.screens.dashboard.DashboardScreen2
 import com.glory.swaggy.ui.screens.details.DetailsScreen
 import com.glory.swaggy.ui.screens.form.FormScreen
 import com.glory.swaggy.ui.screens.home.HomeScreen
+import com.glory.swaggy.ui.screens.products.AddProductScreen
+import com.glory.swaggy.ui.screens.products.EditProductScreen
+import com.glory.swaggy.ui.screens.products.ProductListScreen
 import com.glory.swaggy.ui.screens.splash.SplashScreen
 import com.glory.swaggy.viewmodel.AuthViewModel
+import com.glory.swaggy.viewmodel.ProductViewModel
 
+@RequiresApi(Build.VERSION_CODES.Q)
 @Composable
 fun AppNavHost(
     modifier: Modifier = Modifier,
     navController: NavHostController = rememberNavController(),
-    startDestination: String = ROUT_SPLASH
-) {
+    startDestination: String = ROUT_PRODUCT_LIST,
+    productViewModel: ProductViewModel = viewModel(),
+
+    ) {
 
     val context = LocalContext.current
 
@@ -76,6 +88,28 @@ fun AppNavHost(
                 }
             }
         }
+
+        //Products
+        composable(ROUT_ADD_PRODUCT) {
+            AddProductScreen(navController, productViewModel)
+        }
+
+        composable(ROUT_PRODUCT_LIST) {
+            ProductListScreen(navController, productViewModel)
+        }
+
+        composable(
+            route = ROUT_EDIT_PRODUCT,
+            arguments = listOf(navArgument("productId") { type = NavType.IntType })
+        ) { backStackEntry ->
+            val productId = backStackEntry.arguments?.getInt("productId")
+            if (productId != null) {
+                EditProductScreen(productId, navController, productViewModel)
+            }
+        }
+
+
+
 
 
 
